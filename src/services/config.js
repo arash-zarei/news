@@ -1,11 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://noozra.com/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  timeout: 10000,
+  baseURL: "https://api.spaceflightnewsapi.net/v4",
 });
 
 export default api;
