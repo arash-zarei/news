@@ -1,0 +1,18 @@
+.main-content {
+    width: min(1280px, 100%);
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 38px 32px 70px;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 28px 20px 55px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 22px 16px 45px;
+    }
+}
