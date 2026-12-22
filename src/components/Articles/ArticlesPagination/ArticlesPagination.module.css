@@ -1,0 +1,164 @@
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin: 45px 0 70px;
+    padding: 22px 0;
+    border-top: 1px solid #e8edf3;
+    border-bottom: 1px solid #e8edf3;
+}
+
+/* Page Info */
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-label {
+    margin-right: 5px;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.current-page {
+    color: #e63946;
+    font-size: 18px;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+}
+
+.page-divider {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.total-pages {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Controls */
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pagination-button,
+.page-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.pagination-button {
+    font-size: 16px;
+}
+
+.pagination-button:hover:not(:disabled) {
+    border-color: #e63946;
+    background: #fff5f5;
+    color: #e63946;
+}
+
+.pagination-button:disabled {
+    color: #cbd5e1;
+    cursor: not-allowed;
+    background: #f8fafc;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 5px;
+}
+
+.page-number {
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.page-number:hover {
+    border-color: #e63946;
+    color: #e63946;
+}
+
+.page-number.active {
+    border-color: #e63946;
+    background: #e63946;
+    color: #ffffff;
+}
+
+/* Caption */
+
+.pagination-caption {
+    color: #94a3b8;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 18px;
+    }
+
+    .pagination-info {
+        order: 1;
+    }
+
+    .pagination-controls {
+        order: 2;
+    }
+
+    .pagination-caption {
+        display: none;
+    }
+}
+
+@media (max-width: 430px) {
+    .pagination {
+        gap: 12px;
+    }
+
+    .pagination-controls {
+        gap: 4px;
+    }
+
+    .pagination-button,
+    .page-number {
+        width: 33px;
+        height: 33px;
+    }
+
+    .page-numbers {
+        gap: 4px;
+        margin: 0 2px;
+    }
+}
