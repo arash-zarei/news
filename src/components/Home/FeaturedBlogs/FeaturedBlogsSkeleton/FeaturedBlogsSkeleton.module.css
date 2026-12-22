@@ -1,0 +1,263 @@
+.featured-blogs-skeleton {
+    width: 100%;
+    padding: 75px 0;
+}
+
+/* Shimmer Animation */
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e9eef5;
+}
+
+.skeleton::after {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.7),
+            transparent);
+    animation: shimmer 1.6s infinite;
+    content: "";
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Section Header */
+
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 32px;
+}
+
+.section-heading {
+    width: min(650px, 100%);
+}
+
+.eyebrow {
+    width: 125px;
+    height: 12px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    width: 250px;
+    max-width: 70%;
+    height: 38px;
+    margin-bottom: 15px;
+}
+
+.description-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.description {
+    width: min(570px, 100%);
+    height: 13px;
+}
+
+.description-short {
+    width: min(390px, 75%);
+    height: 13px;
+}
+
+.view-all {
+    width: 135px;
+    height: 17px;
+    margin-bottom: 5px;
+}
+
+/* Blogs Grid */
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* Featured Card */
+
+.featured-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.featured-image {
+    width: 100%;
+    height: 290px;
+    border-radius: 0;
+}
+
+.featured-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.source {
+    width: 95px;
+    height: 11px;
+}
+
+.date {
+    width: 105px;
+    height: 11px;
+}
+
+.featured-title {
+    width: 95%;
+    height: 23px;
+    margin-bottom: 10px;
+}
+
+.featured-title-short {
+    width: 65%;
+    height: 23px;
+}
+
+.summary-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.summary {
+    width: 100%;
+    height: 12px;
+}
+
+.summary-short {
+    width: 70%;
+    height: 12px;
+}
+
+.read-blog {
+    width: 100px;
+    height: 13px;
+    margin-top: auto;
+    margin-bottom: 4px;
+}
+
+/* Secondary Cards */
+
+.secondary-blogs {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 24px;
+    min-width: 0;
+}
+
+.secondary-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.secondary-image {
+    width: 100%;
+    height: 165px;
+    border-radius: 0;
+}
+
+.secondary-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 17px;
+}
+
+.secondary-title {
+    width: 95%;
+    height: 16px;
+    margin-bottom: 9px;
+}
+
+.secondary-title-short {
+    width: 65%;
+    height: 16px;
+}
+
+.secondary-content .read-blog {
+    margin-top: auto;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .blogs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        height: 300px;
+    }
+
+    .secondary-blogs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .featured-blogs-skeleton {
+        padding: 55px 0;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .secondary-blogs {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image,
+    .secondary-image {
+        height: 200px;
+    }
+
+    .featured-content {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+        animation: none;
+    }
+}

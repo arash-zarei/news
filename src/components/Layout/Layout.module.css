@@ -1,5 +1,5 @@
 .main-content {
-    width: min(1280px, 100%);
+    width: min(1280px, calc(100% - 64px));
     min-height: 75vh;
     margin: 0 auto;
     padding: 38px 32px 70px;
