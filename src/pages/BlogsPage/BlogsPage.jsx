@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 // Components
-import BlogsHeader from "../../components/Blogs/BlogsHeader/BlogsHeader";
 import BlogsToolbar from "../../components/Blogs/BlogsToolbar/BlogsToolbar";
-import BlogsGrid from "../../components/Blogs/BlogsGrid/BlogsGrid";
-// Skeleton
-import BlogsSkeleton from "../../components/Blogs/BlogsSkeleton/BlogsSkeleton";
+import BlogCard from "../../components/Blogs/BlogCard/BlogCard";
 // Shared Components
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
 import Pagination from "../../components/shared/Pagination/Pagination";
+import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
+import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
+import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
 // API
 import { getBlogs } from "../../services/newsApi";
+import { FiFeather } from "react-icons/fi";
 
 function BlogsPage() {
   const [blogs, setBlogs] = useState([]);
@@ -87,8 +88,22 @@ function BlogsPage() {
 
   return (
     <>
-      <BlogsHeader />
-
+      <ArchiveHeader
+        number="02"
+        category="THE JOURNAL"
+        eyebrow="STORIES BEYOND THE HEADLINES"
+        title={
+          <>
+            Space<span> Journal.</span>
+          </>
+        }
+        description="Discover deeper perspectives, expert insights, and fascinating stories exploring the science, technology, and people shaping humanity's future in space."
+        features={["IN-DEPTH STORIES", "EXPERT PERSPECTIVES"]}
+        sideLabel={["BEYOND", "THE", "HEADLINES"]}
+        bottomLabel="KNOW MORE. EXPLORE FURTHER."
+        scrollLabel="EXPLORE STORIES"
+        icon={FiFeather}
+      />
       <BlogsToolbar
         search={search}
         onSearch={searchHandler}
@@ -96,13 +111,19 @@ function BlogsPage() {
         onOrderingChange={orderingHandler}
       />
       {isLoading ? (
-        <BlogsSkeleton />
+        <ContentGridSkeleton count={12} />
       ) : error ? (
         <Error message={error} />
       ) : blogs.length > 0 ? (
         <>
-          <BlogsGrid data={blogs} />
-
+          <ContentGrid
+            data={blogs}
+            title="Latest Stories"
+            eyebrow="THE ORBIT JOURNAL"
+            countLabel="STORIES"
+            singularCountLabel="STORY"
+            renderItem={(blog) => <BlogCard key={blog.id} blog={blog} />}
+          />
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

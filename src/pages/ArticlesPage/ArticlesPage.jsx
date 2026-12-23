@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 // Components
-import ArticlesHeader from "../../components/Articles/ArticlesHeader/ArticlesHeader";
 import ArticlesToolbar from "../../components/Articles/ArticlesToolbar/ArticlesToolbar";
-import ArticlesGrid from "../../components/Articles/ArticlesGrid/ArticlesGrid";
-// Skeleton
-import ArticlesSkeleton from "../../components/Articles/ArticlesSkeleton/ArticlesSkeleton";
+import ArticleCard from "../../components/Articles/ArticleCard/ArticleCard";
 // Shared Components
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
 import Pagination from "../../components/shared/Pagination/Pagination";
+import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
+import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
+import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
 
 // API
 import { getArticles } from "../../services/newsApi";
+import { FiRadio } from "react-icons/fi";
 
 function ArticlesPage() {
   const [articles, setArticles] = useState([]);
@@ -98,7 +99,22 @@ function ArticlesPage() {
 
   return (
     <>
-      <ArticlesHeader />
+      <ArchiveHeader
+        number="01"
+        category="THE ARCHIVE"
+        eyebrow="EXPLORE THE UNIVERSE"
+        title={
+          <>
+            Space<span> Articles.</span>
+          </>
+        }
+        description="Your destination for the latest discoveries, groundbreaking missions, scientific breakthroughs, and stories beyond Earth."
+        features={["LATEST NEWS", "SPACE DISCOVERIES"]}
+        sideLabel={["KNOWLEDGE", "BEYOND", "EARTH"]}
+        bottomLabel="DISCOVER WHAT'S HAPPENING IN SPACE"
+        scrollLabel="EXPLORE ARTICLES"
+        icon={FiRadio}
+      />
       <ArticlesToolbar
         search={search}
         onSearch={searchHandler}
@@ -108,12 +124,21 @@ function ArticlesPage() {
         onOrderingChange={orderingHandler}
       />
       {isLoading ? (
-        <ArticlesSkeleton />
+        <ContentGridSkeleton count={12} />
       ) : error ? (
         <Error message={error} />
       ) : articles.length > 0 ? (
         <>
-          <ArticlesGrid data={articles} />
+          <ContentGrid
+            data={articles}
+            title="Latest Articles"
+            eyebrow="THE SPACE JOURNAL"
+            countLabel="ARTICLES"
+            singularCountLabel="ARTICLE"
+            renderItem={(article) => (
+              <ArticleCard key={article.id} article={article} />
+            )}
+          />
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

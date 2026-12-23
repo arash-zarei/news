@@ -15,7 +15,7 @@ function Search({ onClose }) {
     if (!query) return;
     navigate(`/search?q=${encodeURIComponent(query)}`);
     setSearch("");
-    onClose();
+    onClose?.();
   };
 
   return (

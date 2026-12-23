@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 // Components
-import ReportsHeader from "../../components/Reports/ReportsHeader/ReportsHeader";
 import ReportsToolbar from "../../components/Reports/ReportsToolbar/ReportsToolbar";
-import ReportsGrid from "../../components/Reports/ReportsGrid/ReportsGrid";
+import ReportCard from "../../components/Reports/ReportCard/ReportCard";
 // Shared Components
 import Pagination from "../../components/shared/Pagination/Pagination";
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
-// Skeleton
-import ReportsSkeleton from "../../components/Reports/ReportsSkeleton/ReportsSkeleton";
+import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
+import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
+import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
 // API
 import { getReports } from "../../services/newsApi";
+import { FiFileText } from "react-icons/fi";
 
 function ReportsPage() {
   const [reports, setReports] = useState([]);
@@ -87,7 +88,22 @@ function ReportsPage() {
 
   return (
     <>
-      <ReportsHeader />
+      <ArchiveHeader
+        number="03"
+        category="THE REPORTS"
+        eyebrow="DOCUMENTED SPACE EXPLORATION"
+        title={
+          <>
+            Space<span> Reports.</span>
+          </>
+        }
+        description="Explore detailed mission reports, scientific findings, official updates, and documented developments from humanity's journey beyond Earth."
+        features={["MISSION UPDATES", "SPACE RESEARCH"]}
+        sideLabel={["FACTS", "DATA", "DISCOVERY"]}
+        bottomLabel="EXPLORE THE FACTS BEHIND SPACE EXPLORATION"
+        scrollLabel="EXPLORE REPORTS"
+        icon={FiFileText}
+      />
       <ReportsToolbar
         search={search}
         onSearch={searchHandler}
@@ -95,12 +111,21 @@ function ReportsPage() {
         onOrderingChange={orderingHandler}
       />
       {isLoading ? (
-        <ReportsSkeleton />
+        <ContentGridSkeleton count={12} />
       ) : error ? (
         <Error message={error} />
       ) : reports.length > 0 ? (
         <>
-          <ReportsGrid data={reports} />
+          <ContentGrid
+            data={reports}
+            title="Latest Reports"
+            eyebrow="THE ORBIT ARCHIVE"
+            countLabel="REPORTS"
+            singularCountLabel="REPORT"
+            renderItem={(report) => (
+              <ReportCard key={report.id} report={report} />
+            )}
+          />
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
