@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 // Components
 import ReportsToolbar from "../../components/Reports/ReportsToolbar/ReportsToolbar";
 import ReportCard from "../../components/Reports/ReportCard/ReportCard";
+
 // Shared Components
 import Pagination from "../../components/shared/Pagination/Pagination";
 import Error from "../../components/shared/Error/Error";
@@ -9,6 +11,7 @@ import Empty from "../../components/shared/Empty/Empty";
 import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
 import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
 import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
+
 // API
 import { getReports } from "../../services/newsApi";
 import { FiFileText } from "react-icons/fi";
@@ -27,6 +30,8 @@ function ReportsPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [ordering, setOrdering] = useState("-published_at");
 
+  const controllerRef = useRef(null);
+
   const pageSize = 12;
 
   // Debounce Search
@@ -40,6 +45,10 @@ function ReportsPage() {
 
   // Fetch Reports
   useEffect(() => {
+    const controller = new AbortController();
+
+    controllerRef.current = controller;
+
     const fetchReports = async () => {
       setIsLoading(true);
       setError("");
@@ -55,7 +64,7 @@ function ReportsPage() {
           params.search = debouncedSearch.trim();
         }
 
-        const res = await getReports(params);
+        const res = await getReports(params, controller.signal);
 
         setReports(res.data.results || []);
 
@@ -63,27 +72,47 @@ function ReportsPage() {
 
         setTotalPages(Math.max(1, Math.ceil(totalCount / pageSize)));
       } catch (error) {
-        setReports([]);
+        if (controller.signal.aborted) return;
 
+        setReports([]);
         setError(error.message || "Failed to load reports. Please try again.");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchReports();
+
+    return () => {
+      controller.abort();
+    };
   }, [currentPage, debouncedSearch, ordering]);
+
+  // Abort Current Request
+  const abortCurrentRequest = () => {
+    controllerRef.current?.abort();
+  };
 
   // Search Handler
   const searchHandler = (value) => {
+    abortCurrentRequest();
     setSearch(value);
     setCurrentPage(1);
   };
 
   // Sorting Handler
   const orderingHandler = (value) => {
+    abortCurrentRequest();
     setOrdering(value);
     setCurrentPage(1);
+  };
+
+  // Pagination Handler
+  const pageHandler = (page) => {
+    abortCurrentRequest();
+    setCurrentPage(page);
   };
 
   return (
@@ -129,7 +158,7 @@ function ReportsPage() {
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            onPageChange={pageHandler}
             caption="EXPLORE THE REPORTS"
           />
         </>

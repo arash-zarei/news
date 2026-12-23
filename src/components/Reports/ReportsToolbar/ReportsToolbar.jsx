@@ -56,7 +56,7 @@ function ReportsToolbar({ search, onSearch, ordering, onOrderingChange }) {
           )}
         </div>
         <div className={styles["select-wrapper"]}>
-          <label htmlFor="reports-ordering">SORT BY</label>
+          {/* <label htmlFor="reports-ordering">SORT BY</label> */}
           <div className={styles["select-control"]}>
             <select
               id="reports-ordering"

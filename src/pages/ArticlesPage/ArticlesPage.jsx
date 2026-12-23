@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 // Components
 import ArticlesToolbar from "../../components/Articles/ArticlesToolbar/ArticlesToolbar";
 import ArticleCard from "../../components/Articles/ArticleCard/ArticleCard";
+
 // Shared Components
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
@@ -29,6 +31,8 @@ function ArticlesPage() {
   const [selectedSource, setSelectedSource] = useState("all");
   const [ordering, setOrdering] = useState("-published_at");
 
+  const controllerRef = useRef(null);
+
   const pageSize = 12;
 
   // Debounce Search
@@ -42,6 +46,10 @@ function ArticlesPage() {
 
   // Fetch Articles
   useEffect(() => {
+    const controller = new AbortController();
+
+    controllerRef.current = controller;
+
     const fetchArticles = async () => {
       setIsLoading(true);
       setError("");
@@ -61,7 +69,7 @@ function ArticlesPage() {
           params.news_site = selectedSource;
         }
 
-        const res = await getArticles(params);
+        const res = await getArticles(params, controller.signal);
 
         setArticles(res.data.results || []);
 
@@ -69,32 +77,54 @@ function ArticlesPage() {
 
         setTotalPages(Math.max(1, Math.ceil(totalCount / pageSize)));
       } catch (error) {
+        if (controller.signal.aborted) return;
+
         setArticles([]);
         setError(error.message || "Failed to load articles. Please try again.");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchArticles();
+
+    return () => {
+      controller.abort();
+    };
   }, [currentPage, debouncedSearch, selectedSource, ordering]);
+
+  // Abort Current Request
+  const abortCurrentRequest = () => {
+    controllerRef.current?.abort();
+  };
 
   // Search Handler
   const searchHandler = (value) => {
+    abortCurrentRequest();
     setSearch(value);
     setCurrentPage(1);
   };
 
   // Source Handler
   const sourceHandler = (value) => {
+    abortCurrentRequest();
     setSelectedSource(value);
     setCurrentPage(1);
   };
 
   // Sorting Handler
   const orderingHandler = (value) => {
+    abortCurrentRequest();
     setOrdering(value);
     setCurrentPage(1);
+  };
+
+  // Pagination Handler
+  const pageHandler = (page) => {
+    abortCurrentRequest();
+    setCurrentPage(page);
   };
 
   return (
@@ -142,7 +172,7 @@ function ArticlesPage() {
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            onPageChange={pageHandler}
           />
         </>
       ) : (

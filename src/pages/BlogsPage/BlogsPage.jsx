@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 // Components
 import BlogsToolbar from "../../components/Blogs/BlogsToolbar/BlogsToolbar";
 import BlogCard from "../../components/Blogs/BlogCard/BlogCard";
+
 // Shared Components
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
@@ -9,6 +11,7 @@ import Pagination from "../../components/shared/Pagination/Pagination";
 import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
 import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
 import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
+
 // API
 import { getBlogs } from "../../services/newsApi";
 import { FiFeather } from "react-icons/fi";
@@ -27,6 +30,8 @@ function BlogsPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [ordering, setOrdering] = useState("-published_at");
 
+  const controllerRef = useRef(null);
+
   const pageSize = 12;
 
   // Debounce Search
@@ -40,6 +45,10 @@ function BlogsPage() {
 
   // Fetch Blogs
   useEffect(() => {
+    const controller = new AbortController();
+
+    controllerRef.current = controller;
+
     const fetchBlogs = async () => {
       setIsLoading(true);
       setError("");
@@ -55,7 +64,7 @@ function BlogsPage() {
           params.search = debouncedSearch.trim();
         }
 
-        const res = await getBlogs(params);
+        const res = await getBlogs(params, controller.signal);
 
         setBlogs(res.data.results || []);
 
@@ -63,27 +72,47 @@ function BlogsPage() {
 
         setTotalPages(Math.max(1, Math.ceil(totalCount / pageSize)));
       } catch (error) {
-        setBlogs([]);
+        if (controller.signal.aborted) return;
 
+        setBlogs([]);
         setError(error.message || "Failed to load blogs. Please try again.");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchBlogs();
+
+    return () => {
+      controller.abort();
+    };
   }, [currentPage, debouncedSearch, ordering]);
+
+  // Abort Current Request
+  const abortCurrentRequest = () => {
+    controllerRef.current?.abort();
+  };
 
   // Search Handler
   const searchHandler = (value) => {
+    abortCurrentRequest();
     setSearch(value);
     setCurrentPage(1);
   };
 
   // Sorting Handler
   const orderingHandler = (value) => {
+    abortCurrentRequest();
     setOrdering(value);
     setCurrentPage(1);
+  };
+
+  // Pagination Handler
+  const pageHandler = (page) => {
+    abortCurrentRequest();
+    setCurrentPage(page);
   };
 
   return (
@@ -127,7 +156,7 @@ function BlogsPage() {
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            onPageChange={pageHandler}
             caption="EXPLORE THE ARCHIVE"
           />
         </>

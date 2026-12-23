@@ -1,21 +1,32 @@
 import api from "./config";
 
 // Get all articles
-export const getArticles = (params = {}) => {
-  return api.get("/articles/", { params });
+export const getArticles = (params = {}, signal) => {
+  return api.get("/articles/", {
+    params,
+    signal,
+  });
 };
 
 // Get a single article
-export const getArticleById = (id) => {
-  return api.get(`/articles/${id}/`);
+export const getArticleById = (id, signal) => {
+  return api.get(`/articles/${id}/`, {
+    signal,
+  });
 };
 
 // Get all blogs
-export const getBlogs = (params = {}) => {
-  return api.get("/blogs/", { params });
+export const getBlogs = (params = {}, signal) => {
+  return api.get("/blogs/", {
+    params,
+    signal,
+  });
 };
 
 // Get all reports
-export const getReports = (params = {}) => {
-  return api.get("/reports/", { params });
+export const getReports = (params = {}, signal) => {
+  return api.get("/reports/", {
+    params,
+    signal,
+  });
 };
