@@ -2,7 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
+    width: calc(100% - 40px);
     min-height: 420px;
     padding: 40px 20px;
 }
