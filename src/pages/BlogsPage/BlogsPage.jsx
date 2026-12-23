@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
 // Components
-import BlogsToolbar from "../../components/Blogs/BlogsToolbar/BlogsToolbar";
 import BlogCard from "../../components/Blogs/BlogCard/BlogCard";
 
 // Shared Components
@@ -11,6 +10,7 @@ import Pagination from "../../components/shared/Pagination/Pagination";
 import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
 import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
 import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
+import ArchiveToolbar from "../../components/shared/ArchiveToolbar/ArchiveToolbar";
 
 // API
 import { getBlogs } from "../../services/newsApi";
@@ -133,7 +133,7 @@ function BlogsPage() {
         scrollLabel="EXPLORE STORIES"
         icon={FiFeather}
       />
-      <BlogsToolbar
+      <ArchiveToolbar
         search={search}
         onSearch={searchHandler}
         ordering={ordering}

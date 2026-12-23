@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
 // Components
-import ReportsToolbar from "../../components/Reports/ReportsToolbar/ReportsToolbar";
 import ReportCard from "../../components/Reports/ReportCard/ReportCard";
 
 // Shared Components
@@ -11,6 +10,7 @@ import Empty from "../../components/shared/Empty/Empty";
 import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
 import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
 import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
+import ArchiveToolbar from "../../components/shared/ArchiveToolbar/ArchiveToolbar";
 
 // API
 import { getReports } from "../../services/newsApi";
@@ -133,7 +133,7 @@ function ReportsPage() {
         scrollLabel="EXPLORE REPORTS"
         icon={FiFileText}
       />
-      <ReportsToolbar
+      <ArchiveToolbar
         search={search}
         onSearch={searchHandler}
         ordering={ordering}

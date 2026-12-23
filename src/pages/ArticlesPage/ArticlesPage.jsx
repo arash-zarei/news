@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
 // Components
-import ArticlesToolbar from "../../components/Articles/ArticlesToolbar/ArticlesToolbar";
 import ArticleCard from "../../components/Articles/ArticleCard/ArticleCard";
 
 // Shared Components
@@ -11,6 +10,7 @@ import Pagination from "../../components/shared/Pagination/Pagination";
 import ArchiveHeader from "../../components/shared/ArchiveHeader/ArchiveHeader";
 import ContentGrid from "../../components/shared/ContentGrid/ContentGrid";
 import ContentGridSkeleton from "../../components/shared/ContentGridSkeleton/ContentGridSkeleton";
+import ArchiveToolbar from "../../components/shared/ArchiveToolbar/ArchiveToolbar";
 
 // API
 import { getArticles } from "../../services/newsApi";
@@ -145,13 +145,14 @@ function ArticlesPage() {
         scrollLabel="EXPLORE ARTICLES"
         icon={FiRadio}
       />
-      <ArticlesToolbar
+      <ArchiveToolbar
         search={search}
         onSearch={searchHandler}
-        selectedSource={selectedSource}
-        onSourceChange={sourceHandler}
         ordering={ordering}
         onOrderingChange={orderingHandler}
+        showSourceFilter
+        selectedSource={selectedSource}
+        onSourceChange={sourceHandler}
       />
       {isLoading ? (
         <ContentGridSkeleton count={12} />
