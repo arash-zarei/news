@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
-
 // Components
 import ArticlesHeader from "../../components/Articles/ArticlesHeader/ArticlesHeader";
 import ArticlesToolbar from "../../components/Articles/ArticlesToolbar/ArticlesToolbar";
 import ArticlesGrid from "../../components/Articles/ArticlesGrid/ArticlesGrid";
-import ArticlesPagination from "../../components/Articles/ArticlesPagination/ArticlesPagination";
-
 // Skeleton
 import ArticlesSkeleton from "../../components/Articles/ArticlesSkeleton/ArticlesSkeleton";
-
 // Shared Components
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
+import Pagination from "../../components/shared/Pagination/Pagination";
 
 // API
 import { getArticles } from "../../services/newsApi";
@@ -100,9 +97,8 @@ function ArticlesPage() {
   };
 
   return (
-    <div>
+    <>
       <ArticlesHeader />
-
       <ArticlesToolbar
         search={search}
         onSearch={searchHandler}
@@ -111,7 +107,6 @@ function ArticlesPage() {
         ordering={ordering}
         onOrderingChange={orderingHandler}
       />
-
       {isLoading ? (
         <ArticlesSkeleton />
       ) : error ? (
@@ -119,8 +114,7 @@ function ArticlesPage() {
       ) : articles.length > 0 ? (
         <>
           <ArticlesGrid data={articles} />
-
-          <ArticlesPagination
+          <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={setCurrentPage}
@@ -129,7 +123,7 @@ function ArticlesPage() {
       ) : (
         <Empty message="No articles found. Try changing your search or filters." />
       )}
-    </div>
+    </>
   );
 }
 

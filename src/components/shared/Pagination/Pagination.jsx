@@ -4,9 +4,14 @@ import {
   FiChevronsLeft,
   FiChevronsRight,
 } from "react-icons/fi";
-import styles from "./ArticlesPagination.module.css";
+import styles from "./Pagination.module.css";
 
-function ArticlesPagination({ currentPage, totalPages, onPageChange }) {
+function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+  caption = "EXPLORE MORE",
+}) {
   if (totalPages <= 1) return null;
 
   const getVisiblePages = () => {
@@ -14,6 +19,7 @@ function ArticlesPagination({ currentPage, totalPages, onPageChange }) {
     const maxVisiblePages = 5;
 
     let startPage = Math.max(1, currentPage - 2);
+
     let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
     if (endPage - startPage + 1 < maxVisiblePages) {
@@ -30,7 +36,7 @@ function ArticlesPagination({ currentPage, totalPages, onPageChange }) {
   const visiblePages = getVisiblePages();
 
   return (
-    <nav className={styles["pagination"]} aria-label="Articles pagination">
+    <nav className={styles["pagination"]} aria-label="Pagination">
       <div className={styles["pagination-info"]}>
         <span className={styles["info-label"]}>PAGE</span>
         <span className={styles["current-page"]}>
@@ -95,9 +101,9 @@ function ArticlesPagination({ currentPage, totalPages, onPageChange }) {
           <FiChevronsRight />
         </button>
       </div>
-      <span className={styles["pagination-caption"]}>EXPLORE THE ARCHIVE</span>
+      <span className={styles["pagination-caption"]}>{caption}</span>
     </nav>
   );
 }
 
-export default ArticlesPagination;
+export default Pagination;
