@@ -273,6 +273,33 @@
     font-size: 14px;
 }
 
+.image-link {
+    display: block;
+    text-decoration: none;
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.original-article {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.original-article:hover {
+    background: #fff1f2;
+    color: #e63946;
+}
+
 /* Responsive */
 
 @media (max-width: 600px) {

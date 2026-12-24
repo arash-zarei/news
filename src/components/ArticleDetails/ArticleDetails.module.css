@@ -1,0 +1,242 @@
+.article-details {
+    width: 100%;
+    padding: 35px 0 80px;
+}
+
+/* Article Header */
+
+.article-header {
+    max-width: 950px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.article-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: #e63946;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.article-category span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e63946;
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
+}
+
+.article-title {
+    margin: 0;
+    color: #111827;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+.article-summary {
+    max-width: 780px;
+    margin: 22px auto 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Article Meta */
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.article-source {
+    color: #111827;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.meta-divider {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.meta-item svg {
+    font-size: 14px;
+    color: #e63946;
+}
+
+/* Article Image */
+
+.article-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 48vw, 540px);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #111827;
+}
+
+.article-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #263449, #111827);
+    color: #e63946;
+}
+
+.image-placeholder svg {
+    font-size: 55px;
+}
+
+.image-placeholder span {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Article Body */
+
+.article-body {
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+.body-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #e63946;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.body-heading svg {
+    font-size: 17px;
+}
+
+.article-body-text {
+    margin: 0;
+    padding: 25px 28px;
+    border-left: 3px solid #e63946;
+    border-radius: 0 10px 10px 0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* Original Article Link */
+
+.original-article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    background: #e63946;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.original-article-link:hover {
+    background: #c92f3b;
+    transform: translateY(-2px);
+}
+
+.original-article-link svg {
+    font-size: 17px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .article-details {
+        padding-top: 25px;
+    }
+
+    .article-header {
+        margin-bottom: 28px;
+    }
+
+    .article-title {
+        letter-spacing: -0.8px;
+    }
+
+    .article-summary {
+        font-size: 14px;
+    }
+
+    .article-image-wrapper {
+        border-radius: 12px;
+    }
+
+    .article-body {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .article-details {
+        padding-bottom: 50px;
+    }
+
+    .article-category {
+        margin-bottom: 16px;
+    }
+
+    .article-meta {
+        gap: 10px;
+    }
+
+    .article-image-wrapper {
+        height: 230px;
+    }
+
+    .article-body-text {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    .original-article-link {
+        width: 100%;
+        justify-content: center;
+    }
+}
