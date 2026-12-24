@@ -23,6 +23,13 @@ export const getBlogs = (params = {}, signal) => {
   });
 };
 
+// Get a single blog
+export const getBlogById = (id, signal) => {
+  return api.get(`/blogs/${id}/`, {
+    signal,
+  });
+};
+
 // Get all reports
 export const getReports = (params = {}, signal) => {
   return api.get("/reports/", {

@@ -6,6 +6,7 @@ import BlogsPage from "./pages/BlogsPage/BlogsPage";
 import ReportsPage from "./pages/ReportsPage/ReportsPage";
 import SearchPage from "./pages/SearchPage/SearchPage";
 import ArticleDetailsPage from "./pages/ArticleDetailsPage/ArticleDetailsPage";
+import BlogDetailsPage from "./pages/BlogDetailsPage/BlogDetailsPage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/articles/:id" element={<ArticleDetailsPage />} />
         <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/blogs/:id" element={<BlogDetailsPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/search" element={<SearchPage />} />
       </Routes>

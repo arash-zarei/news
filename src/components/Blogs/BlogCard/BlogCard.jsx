@@ -1,10 +1,18 @@
 import { useState } from "react";
-import { FiArrowUpRight, FiClock, FiBookOpen } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import {
+  FiArrowUpRight,
+  FiClock,
+  FiBookOpen,
+  FiExternalLink,
+} from "react-icons/fi";
 import { GiFireworkRocket } from "react-icons/gi";
+
 import styles from "./BlogCard.module.css";
 
 function BlogCard({ blog }) {
   const {
+    id,
     title,
     summary,
     image_url,
@@ -34,38 +42,36 @@ function BlogCard({ blog }) {
 
   return (
     <article className={styles["blog-card"]}>
-      <div className={styles["image-wrapper"]}>
-        {!imageError ? (
-          <img
-            src={image_url}
-            alt={title || "Space blog"}
-            className={styles["blog-image"]}
-            loading="lazy"
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div className={styles["image-placeholder"]}>
-            <GiFireworkRocket className={styles["placeholder-icon"]} />
-            <span>IMAGE UNAVAILABLE</span>
-          </div>
-        )}
-        <div className={styles["image-overlay"]} />
-        <span className={styles["blog-category"]}>
-          <FiBookOpen />
-          SPACE JOURNAL
-        </span>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles["image-arrow"]}
-            aria-label={`Read ${title || "blog"}`}
-          >
+      <Link
+        to={`/blogs/${id}`}
+        className={styles["image-link"]}
+        aria-label={`View ${title || "blog"} details`}
+      >
+        <div className={styles["image-wrapper"]}>
+          {!imageError ? (
+            <img
+              src={image_url}
+              alt={title || "Space blog"}
+              className={styles["blog-image"]}
+              loading="lazy"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className={styles["image-placeholder"]}>
+              <GiFireworkRocket className={styles["placeholder-icon"]} />
+              <span>IMAGE UNAVAILABLE</span>
+            </div>
+          )}
+          <div className={styles["image-overlay"]} />
+          <span className={styles["blog-category"]}>
+            <FiBookOpen />
+            SPACE JOURNAL
+          </span>
+          <span className={styles["image-arrow"]}>
             <FiArrowUpRight />
-          </a>
-        )}
-      </div>
+          </span>
+        </div>
+      </Link>
       <div className={styles["card-content"]}>
         <div className={styles["card-meta"]}>
           <span className={styles["blog-source"]}>
@@ -77,13 +83,7 @@ function BlogCard({ blog }) {
           </span>
         </div>
         <h3 className={styles["blog-title"]}>
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              {title || "Untitled Blog"}
-            </a>
-          ) : (
-            title || "Untitled Blog"
-          )}
+          <Link to={`/blogs/${id}`}>{title || "Untitled Blog"}</Link>
         </h3>
         {summary && <p className={styles["blog-summary"]}>{summary}</p>}
         <div className={styles["card-footer"]}>
@@ -99,17 +99,23 @@ function BlogCard({ blog }) {
               <span className={styles["author-label"]}>ORBIT JOURNAL</span>
             )}
           </div>
-          {url && (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["read-blog"]}
-            >
-              Read Story
+          <div className={styles["footer-actions"]}>
+            <Link to={`/blogs/${id}`} className={styles["read-blog"]}>
+              Read More
               <FiArrowUpRight />
-            </a>
-          )}
+            </Link>
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["original-blog"]}
+                aria-label="Read original blog"
+              >
+                <FiExternalLink />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
