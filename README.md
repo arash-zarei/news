@@ -1,49 +1,101 @@
-# 📰 News Portal
+# ORBIT – SPACE NEWS
 
-A modern and responsive news portal built with React, designed to deliver a clean and engaging news-reading experience. The application fetches real-time news data from the [Noozra API](https://noozra.com/api), allowing users to explore the latest headlines across multiple categories.
+A modern and responsive space news platform built with React. Explore the latest spaceflight news, discover articles, read space blogs, and browse reports from different space news sources.
 
-## ✨ Features
+## Features
 
-- **Latest News:** Browse the latest published news articles.
-- **Featured News:** Highlight important news stories on the homepage.
-- **News Categories:** Explore articles by different categories.
-- **Search News:** Search for articles by keywords.
-- **News Preview:** View article headlines, descriptions, sources, images, and publication dates.
-- **Source Redirection:** Visit the original publisher's website to read the full article.
+- **Homepage:** Featured news, latest articles, blogs, reports, and mission highlights.
+- **Articles:** Browse and explore space news articles.
+- **Blogs:** Discover space-related blogs and publications.
+- **Reports:** Explore reports and research about space exploration.
+- **Search:** Search articles by keywords.
+- **Content Details:** Reusable details component for articles, blogs, and reports.
+- **Reusable Skeletons:** Shared loading skeleton component for content details.
+- **Pagination:** Navigate through content pages.
+- **Search & Filtering:** Search, sort, and filter archived content.
 - **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
-- **Dark Mode:** Switch between light and dark themes.
-- **Loading & Error States:** User-friendly feedback during data fetching and API errors.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **React** – UI development
-- **Vite** – Development environment and build tool
-- **React Router DOM** – Client-side routing
-- **Axios** – HTTP requests and API integration
-- **CSS Modules** – Component-scoped styling
-- **React Icons** – Icon library
-- **Context API** – Shared application state management
+- React
+- Vite
+- React Router DOM
+- Axios
+- CSS Modules
+- React Icons
+- Spaceflight News API v4
 
-## 🌐 API
+## API
 
-This project uses the [Noozra API](https://noozra.com/api) to retrieve news articles and categories.
+This project uses the Spaceflight News API v4 to retrieve space-related content.
 
+API Documentation:
 
-## 🎨 Design Goals
+https://api.spaceflightnewsapi.net/v4/docs
 
-The project focuses on creating a premium editorial experience with:
+Available endpoints:
 
-- Modern typography and visual hierarchy.
-- Clean layouts and balanced whitespace.
-- Attractive news cards and featured content sections.
-- Smooth transitions and subtle animations.
-- Consistent design across all pages.
-- Accessible and responsive user interfaces.
+- `/articles/`
+- `/articles/{id}/`
+- `/blogs/`
+- `/blogs/{id}/`
+- `/reports/`
+- `/reports/{id}/`
 
-## ⚠️ Disclaimer
+## Getting Started
 
-This project is developed for educational and portfolio purposes. News content is provided by Noozra API. Full articles remain available on their respective original publisher websites.
+### 1. Clone the repository
 
-## 📄 License
+```bash
+git clone <repository-url>
+```
 
-This project is intended for educational and personal portfolio use.
+### 2. Navigate to the project directory
+
+```bash
+cd orbit
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+## Reusable Components
+
+The project uses shared components to reduce code duplication and improve maintainability.
+
+### ContentDetails
+
+A reusable component for displaying detailed information about different content types.
+
+```jsx
+<ContentDetails data={article} type="article" />
+
+<ContentDetails data={blog} type="blog" />
+
+<ContentDetails data={report} type="report" />
+```
+
+### ContentDetailsSkeleton
+
+A shared loading skeleton component used across all content detail pages.
+
+```jsx
+<ContentDetailsSkeleton type="article" />
+
+<ContentDetailsSkeleton type="blog" />
+
+<ContentDetailsSkeleton type="report" />
+```
+
+## License
+
+This project is developed for educational and portfolio purposes.
