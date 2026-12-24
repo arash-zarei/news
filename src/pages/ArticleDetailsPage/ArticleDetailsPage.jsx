@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+
 // API
 import { getArticleById } from "../../services/newsApi";
-// Shared Components
+
+// Components
+import ContentDetails from "../../components/shared/ContentDetails/ContentDetails";
+import ContentDetailsSkeleton from "../../components/shared/ContentDetailsSkeleton/ContentDetailsSkeleton";
 import Error from "../../components/shared/Error/Error";
 import Empty from "../../components/shared/Empty/Empty";
-import ArticleDetailsSkeleton from "../../components/ArticleDetails/ArticleDetailsSkeleton/ArticleDetailsSkeleton";
-import ArticleDetails from "../../components/ArticleDetails/ArticleDetails";
 
 function ArticleDetailsPage() {
   const { id } = useParams();
@@ -21,39 +23,28 @@ function ArticleDetailsPage() {
     const fetchArticle = async () => {
       setIsLoading(true);
       setError("");
-      setArticle(null);
 
       try {
         const res = await getArticleById(id, controller.signal);
-
         setArticle(res.data);
       } catch (error) {
         if (controller.signal.aborted) return;
-
-        setError(error.message || "Failed to load article. Please try again.");
+        setError(error.message || "Failed to load article.");
       } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
+        if (!controller.signal.aborted) setIsLoading(false);
       }
     };
 
     fetchArticle();
 
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, [id]);
 
-  if (isLoading) return <ArticleDetailsSkeleton />;
-
+  if (isLoading) return <ContentDetailsSkeleton type="article" />;
   if (error) return <Error message={error} />;
+  if (!article) return <Empty message="Article not found." />;
 
-  if (!article) {
-    return <Empty message="Article not found." />;
-  }
-
-  return <ArticleDetails article={article} />;
+  return <ContentDetails data={article} type="article" />;
 }
 
 export default ArticleDetailsPage;

@@ -1,10 +1,19 @@
 import { useState } from "react";
-import { FiArrowUpRight, FiClock, FiFileText, FiUsers } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import {
+  FiArrowUpRight,
+  FiClock,
+  FiFileText,
+  FiUsers,
+  FiExternalLink,
+} from "react-icons/fi";
 import { GiFireworkRocket } from "react-icons/gi";
+
 import styles from "./ReportCard.module.css";
 
 function ReportCard({ report }) {
   const {
+    id,
     title,
     summary,
     image_url,
@@ -34,38 +43,36 @@ function ReportCard({ report }) {
 
   return (
     <article className={styles["report-card"]}>
-      <div className={styles["image-wrapper"]}>
-        {!imageError ? (
-          <img
-            src={image_url}
-            alt={title || "Space report"}
-            className={styles["report-image"]}
-            loading="lazy"
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div className={styles["image-placeholder"]}>
-            <GiFireworkRocket className={styles["placeholder-icon"]} />
-            <span>IMAGE UNAVAILABLE</span>
-          </div>
-        )}
-        <div className={styles["image-overlay"]} />
-        <span className={styles["report-badge"]}>
-          <FiFileText />
-          SPACE REPORT
-        </span>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles["image-arrow"]}
-            aria-label={`Read ${title || "report"}`}
-          >
+      <Link
+        to={`/reports/${id}`}
+        className={styles["image-link"]}
+        aria-label={`View ${title || "report"} details`}
+      >
+        <div className={styles["image-wrapper"]}>
+          {!imageError ? (
+            <img
+              src={image_url}
+              alt={title || "Space report"}
+              className={styles["report-image"]}
+              loading="lazy"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className={styles["image-placeholder"]}>
+              <GiFireworkRocket className={styles["placeholder-icon"]} />
+              <span>IMAGE UNAVAILABLE</span>
+            </div>
+          )}
+          <div className={styles["image-overlay"]} />
+          <span className={styles["report-badge"]}>
+            <FiFileText />
+            SPACE REPORT
+          </span>
+          <span className={styles["image-arrow"]}>
             <FiArrowUpRight />
-          </a>
-        )}
-      </div>
+          </span>
+        </div>
+      </Link>
       <div className={styles["card-content"]}>
         <div className={styles["card-meta"]}>
           <span className={styles["report-source"]}>
@@ -77,18 +84,11 @@ function ReportCard({ report }) {
           </span>
         </div>
         <h3 className={styles["report-title"]}>
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              {title || "Untitled Report"}
-            </a>
-          ) : (
-            title || "Untitled Report"
-          )}
+          <Link to={`/reports/${id}`}>{title || "Untitled Report"}</Link>
         </h3>
         {summary && <p className={styles["report-summary"]}>{summary}</p>}
         <div className={styles["report-authors"]}>
           <FiUsers />
-
           {authorNames.length > 0 ? (
             <span>{authorNames.slice(0, 2).join(", ")}</span>
           ) : (
@@ -97,17 +97,23 @@ function ReportCard({ report }) {
         </div>
         <div className={styles["card-footer"]}>
           <span className={styles["footer-label"]}>ORBIT / DOCUMENTS</span>
-          {url && (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["read-report"]}
-            >
-              Read Full Report
+          <div className={styles["footer-actions"]}>
+            <Link to={`/reports/${id}`} className={styles["read-report"]}>
+              Read More
               <FiArrowUpRight />
-            </a>
-          )}
+            </Link>
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles["original-report"]}
+                aria-label="Read original report"
+              >
+                <FiExternalLink />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

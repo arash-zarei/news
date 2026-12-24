@@ -37,3 +37,10 @@ export const getReports = (params = {}, signal) => {
     signal,
   });
 };
+
+// Get a single report
+export const getReportById = (id, signal) => {
+  return api.get(`/reports/${id}/`, {
+    signal,
+  });
+};

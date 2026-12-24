@@ -1,0 +1,216 @@
+.content-details-skeleton {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px 90px;
+}
+
+.content-details-skeleton span,
+.eyebrow,
+.content-type,
+.body-heading,
+.image,
+.original-link,
+.meta span,
+.title span,
+.summary span,
+.body-text span {
+    display: block;
+    background: linear-gradient(90deg,
+            #e9edf2 25%,
+            #f5f7fa 50%,
+            #e9edf2 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: 5px;
+}
+
+/* Header */
+
+.details-heading {
+    max-width: 950px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.eyebrow {
+    width: 130px;
+    height: 12px;
+    margin: 0 auto 22px;
+}
+
+.content-type {
+    width: 110px;
+    height: 28px;
+    margin: 0 auto 20px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.title span {
+    width: 85%;
+    height: 42px;
+}
+
+.title span:last-child {
+    width: 55%;
+}
+
+.summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.summary span {
+    width: 75%;
+    height: 12px;
+}
+
+.summary span:last-child {
+    width: 55%;
+}
+
+/* Metadata */
+
+.meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.meta span {
+    width: 115px;
+    height: 13px;
+}
+
+/* Image */
+
+.image {
+    width: 100%;
+    height: 500px;
+    border-radius: 12px;
+}
+
+/* Body */
+
+.details-body {
+    max-width: 760px;
+    margin: 48px auto 0;
+}
+
+.body-heading {
+    width: 180px;
+    height: 18px;
+    margin-bottom: 25px;
+}
+
+.body-text {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.body-text span {
+    width: 100%;
+    height: 12px;
+}
+
+.body-text span:last-child {
+    width: 65%;
+}
+
+.original-link {
+    width: 180px;
+    height: 44px;
+    margin-top: 28px;
+}
+
+/* Type variations */
+
+.blog .image {
+    height: 420px;
+}
+
+.blog .details-heading {
+    max-width: 820px;
+}
+
+.report .image {
+    height: 460px;
+    border-radius: 4px;
+}
+
+/* Animation */
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .content-details-skeleton {
+        padding: 35px 18px 65px;
+    }
+
+    .title span {
+        height: 32px;
+    }
+
+    .image {
+        height: 350px;
+    }
+
+    .blog .image,
+    .report .image {
+        height: 300px;
+    }
+
+    .details-body {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-details-skeleton {
+        padding: 25px 14px 50px;
+    }
+
+    .title span {
+        height: 25px;
+    }
+
+    .image,
+    .blog .image,
+    .report .image {
+        height: 240px;
+    }
+
+    .summary span {
+        width: 90%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .content-details-skeleton span,
+    .content-details-skeleton div {
+        animation: none;
+    }
+}
